@@ -1,20 +1,39 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native'
+import React, { useState } from 'react'
+import { Button } from 'react-native-paper'
 
+
+
+// RENDERIZADO
 export default function App() {
+  // VARIABLES DE ESTADO
+  const [sueldo, setSueldo] = useState(1000) //HOOKS
+
+
+  const tam = useWindowDimensions()
+  console.log(`Se ha producido un renderizado. Ancho=${tam.width} Alto=${tam.height}`)
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+    <View style={{flex:1, justifyContent:"center", alignItems:"center"}}>
+      <Text>Sueldo: {sueldo}€</Text>
+      <Button style={{margin:5}}  mode='contained' onPress={ ()=> {
+        setSueldo(sueldo+100)
+        console.log(`He cambiado el sueldo a ${sueldo}`)
+        } 
+      }
+      >Subir 100€</Button>
+      {
+        sueldo>0 && (
+        <Button style={{margin:5}} mode='contained' onPress={ ()=> {
+        setSueldo(sueldo-100)
+        console.log(`He cambiado el sueldo a ${sueldo}`)
+        } 
+      }
+      >Bajar 100€</Button>
+    )
+      }
+      
     </View>
-  );
+  )
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+const styles = StyleSheet.create({})
